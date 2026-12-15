@@ -6,7 +6,13 @@ Status: early (0.1.0), the API may change.
 
 ## Installation
 
-Not published yet. Coordinates will be `io.github.abdalrahmanalqaroot:stdnum-gulf:0.1.0`. Until then, build from source:
+Gradle (Kotlin DSL):
+
+```
+implementation("io.github.abdalrahmanalqaroot:stdnum-gulf:0.1.0")
+```
+
+To build from source:
 
 ```
 ./gradlew build
