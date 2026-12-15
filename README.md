@@ -68,6 +68,28 @@ Exceptions, all subtypes of `StdNumException` (an `IllegalArgumentException`):
 
 No real personal data. Tests use the example IBANs from the SWIFT registry, and Saudi ID, Emirates ID, VAT and TRN numbers I generated to pass the stated rules (or to fail them, for the negative cases).
 
+## FAQ
+
+### How do I validate a Saudi VAT number in Kotlin or Java?
+
+Use SaudiVat.isValid("...") or SaudiVat.validate("...") from stdnum-gulf. A Saudi VAT number is 15 digits, starts and ends with 3. There is no public check-digit algorithm, so the check is format and length only: a number that passes is well formed, not necessarily registered.
+
+### How do I validate a Saudi national ID or iqama number?
+
+Use SaudiId.validate("..."). It expects 10 digits, the first digit 1 (citizen) or 2 (resident), and a Luhn check digit. The Luhn rule is a community convention, not an official specification, so it catches typos but does not prove the number was issued.
+
+### Which Gulf IBANs can I validate on the JVM?
+
+GulfIban checks IBANs for SA (24 characters), AE (23), KW (30), BH (22), QA (29), OM (23) and JO (30): country length, BBAN character classes and the ISO 13616 mod-97-10 checksum. The bank code is not checked against any list.
+
+### Does it accept Arabic-Indic digits?
+
+Yes. compact() strips spaces and dashes and converts Arabic-Indic (٠-٩) and Persian (۰-۹) digits, and validate() works on the converted form. For example SaudiId.validate("١٠٠٠٠٠٠٠٠٨") returns 1000000008.
+
+### How do I add stdnum-gulf to a Gradle project?
+
+Add implementation("io.github.abdalrahmanalqaroot:stdnum-gulf:0.1.0") to your dependencies. It has no runtime dependencies and needs JDK 17 or newer. It is an early release (0.1.0), so the API may change.
+
 ## License
 
 Apache-2.0
