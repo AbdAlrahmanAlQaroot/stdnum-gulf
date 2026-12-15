@@ -3,9 +3,10 @@ package io.github.abdalrahmanalqaroot.stdnum.gulf
 /**
  * UAE Tax Registration Number (TRN): 15 digits.
  *
- * Source: UAE Federal Tax Authority, TRN format as shown on FTA tax certificates and in the e-Services
- * guides, https://tax.gov.ae. The FTA publishes no check-digit algorithm, so this is a format and length
- * check only. TRNs are commonly seen starting with 100 but that prefix is not enforced here.
+ * Source: UAE Federal Tax Authority e-invoicing page, which describes the TRN as 15 digits and the TIN
+ * as its first 10 digits, https://tax.gov.ae/en/content/uae.einvoicing.aspx. The FTA publishes no
+ * check-digit algorithm, so this is a format and length check only. TRNs are commonly seen starting
+ * with 100, but no FTA document states that prefix, so it is not enforced here.
  * [format] returns the compact form because the FTA defines no grouping.
  */
 public object UaeTrn {

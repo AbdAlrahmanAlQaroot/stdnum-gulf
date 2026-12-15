@@ -3,8 +3,9 @@ package io.github.abdalrahmanalqaroot.stdnum.gulf
 /**
  * IBAN validation for Saudi Arabia, UAE, Kuwait, Bahrain, Qatar, Oman and Jordan.
  *
- * Source: SWIFT IBAN Registry, https://www.swift.com/standards/data-standards/iban-international-bank-account-number
- * (country lengths and BBAN structure) and ISO 13616 (mod-97-10 check, ISO 7064). Registry structures
+ * Source: SWIFT IBAN Registry release 101, https://www.swift.com/sites/default/files/files/iban-registry-v101.pdf
+ * (country lengths and BBAN structure; Oman is listed there with the example OM810180000001299123456),
+ * cross-checked against https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/iban.dat and ISO 13616 (mod-97-10 check, ISO 7064). Registry structures
  * used: SA 24 (2n 18c), AE 23 (3n 16n), KW 30 (4a 22c), BH 22 (4a 14c), QA 29 (4a 21c),
  * OM 23 (3n 16c), JO 30 (4a 4n 18c). Only the country length, character classes and the mod-97 check
  * are verified; bank codes are not looked up. [compact] upper-cases the input.

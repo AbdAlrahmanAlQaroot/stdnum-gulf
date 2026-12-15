@@ -3,11 +3,11 @@ package io.github.abdalrahmanalqaroot.stdnum.gulf
 /**
  * UAE Emirates ID: 784-YYYY-NNNNNNN-C, 15 digits.
  *
- * Shape: country code 784 (ISO 3166-1 numeric for the UAE), a 4-digit year, a 7-digit serial and a
- * check digit, as described by the Federal Authority for Identity, Citizenship, Customs and Port
- * Security (ICP), https://icp.gov.ae. Checksum: Luhn (ISO/IEC 7812-1) over all 15 digits, as widely
- * published in public validators. ICP does not publish the algorithm, so the checksum rests on those
- * public implementations and not on an official specification. The year is not range checked.
+ * Shape: country code 784 (ISO 3166-1 numeric for the UAE, https://www.iso.org/obp/ui/#iso:code:3166:AE),
+ * a 4-digit year, a 7-digit serial and a check digit. Checksum: Luhn (ISO/IEC 7812-1) over all 15 digits.
+ * The issuer (ICP) publishes neither the layout nor the algorithm; both come from community validators,
+ * for example https://docs.rs/al-imarat-raqm-al-huwiyah/latest/al_imarat_raqm_al_huwiyah/ , so there
+ * is no official source. The year is not range checked.
  */
 public object EmiratesId {
     private const val LENGTH = 15

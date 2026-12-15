@@ -3,8 +3,9 @@ package io.github.abdalrahmanalqaroot.stdnum.gulf
 /**
  * Saudi VAT registration number: 15 digits, first and last digit are 3.
  *
- * Shape source: ZATCA e-invoicing technical specification (VAT registration number, 15 digits starting
- * and ending with 3) and the ZATCA VAT registration guide, https://zatca.gov.sa.
+ * Source: ZATCA Electronic Invoice XML Implementation Standard v1.2, business rules BR-KSA-40 (seller)
+ * and BR-KSA-44 (buyer): 15 digits, first and last digit 3,
+ * https://zatca.gov.sa/ar/E-Invoicing/SystemsDevelopers/Documents/20220624_ZATCA_Electronic_Invoice_XML_Implementation_Standard_vF.pdf
  * No public check-digit algorithm exists, so this is a format and length check only.
  * [format] returns the compact form because ZATCA defines no grouping.
  */

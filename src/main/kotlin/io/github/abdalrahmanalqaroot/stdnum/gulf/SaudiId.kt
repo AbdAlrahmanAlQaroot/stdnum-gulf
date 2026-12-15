@@ -3,10 +3,12 @@ package io.github.abdalrahmanalqaroot.stdnum.gulf
 /**
  * Saudi national ID (starts with 1) or iqama / resident ID (starts with 2): 10 digits.
  *
- * Length and leading digit: Saudi Ministry of Interior / Absher conventions as documented in public
- * validators. Checksum: the Luhn algorithm (ISO/IEC 7812-1) over all 10 digits, which is how Saudi
- * ID validators are widely published. The authority does not publish the algorithm itself, so the
- * checksum rests on those public implementations and not on an official specification.
+ * Length and leading digit: NPHIES patient profile business rules BV-00797 (national ID, 10 characters,
+ * first character 1) and BV-00798 (iqama, 10 characters, first character 2),
+ * https://portal.nphies.sa/ig (profile http://nphies.sa/fhir/ksa/nphies-fs/StructureDefinition/patient).
+ * Checksum: the Luhn algorithm (ISO/IEC 7812-1) over all 10 digits, as implemented in community
+ * validators such as https://github.com/dralshehri/saudi-id-validator. No official source documents
+ * the checksum; the NPHIES rules above are structure only. It is a convention, not a specification.
  * [format] returns the compact form because no grouping is defined.
  */
 public object SaudiId {
