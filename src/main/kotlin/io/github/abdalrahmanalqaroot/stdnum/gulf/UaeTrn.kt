@@ -23,5 +23,15 @@ public object UaeTrn {
 
     public fun isValid(number: String): Boolean = checked { validate(number) }
 
+    public fun validateForEInvoice(number: String): String {
+        val c = validate(number)
+        if (!c.startsWith("1") || !c.endsWith("03")) {
+            throw InvalidFormatException("UAE TRN on an e-invoice must start with 1 and end with 03")
+        }
+        return c
+    }
+
+    public fun isValidForEInvoice(number: String): Boolean = checked { validateForEInvoice(number) }
+
     public fun format(number: String): String = compact(number)
 }
