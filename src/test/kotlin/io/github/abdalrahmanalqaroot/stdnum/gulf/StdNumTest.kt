@@ -34,6 +34,20 @@ class UaeTrnTest {
         assertFailsWith<InvalidLengthException> { UaeTrn.validate("1000000000000003") }
         assertFailsWith<InvalidFormatException> { UaeTrn.validate("10000000000000X") }
     }
+    @Test fun validForEInvoice() {
+        assertEquals("100123456700003", UaeTrn.validateForEInvoice("1001 2345 6700 003"))
+        assertEquals("100123456700003", UaeTrn.validateForEInvoice("١٠٠١٢٣٤٥٦٧٠٠٠٠٣"))
+        assertTrue(UaeTrn.isValidForEInvoice("135790246801003"))
+    }
+    @Test fun invalidForEInvoice() {
+        for (n in listOf("200123456700003", "100123456789012", "100123456700013")) {
+            assertTrue(UaeTrn.isValid(n))
+            assertFalse(UaeTrn.isValidForEInvoice(n))
+            assertFailsWith<InvalidFormatException> { UaeTrn.validateForEInvoice(n) }
+        }
+        assertFailsWith<InvalidLengthException> { UaeTrn.validateForEInvoice("10000000000003") }
+        assertFailsWith<InvalidFormatException> { UaeTrn.validateForEInvoice("1000000000000X3") }
+    }
 }
 
 class SaudiIdTest {
